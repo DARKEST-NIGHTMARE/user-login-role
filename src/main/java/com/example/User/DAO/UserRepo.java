@@ -11,4 +11,5 @@ public interface UserRepo extends JpaRepository<Users,Integer> {
     List<Users>findByEnabledFalse();
 
     public List<Users>findAll();
+    boolean existsByEmail(String email);
 }

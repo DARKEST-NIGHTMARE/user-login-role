@@ -2,6 +2,7 @@ package com.example.User.service;
 
 import com.example.User.DAO.UserRepo;
 import com.example.User.entity.Users;
+import com.example.User.exception.EmailExists;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.Optional;
@@ -18,6 +19,9 @@ public class UserService {
     }
 
     public Users registerUser(Users user) {
+        if (userRepo.existsByEmail(user.getEmail())){
+            throw new EmailExists("an account with same email already exists");
+        }
         user.setPassword("{noop}" + user.getPassword());
         user.setRole("ROLE_USER");
         user.setEnabled(false);
